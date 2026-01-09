@@ -47,6 +47,11 @@ Premium AI Chatbot for robust XPath and Locator generation. This project is a br
   2. Enable "Developer mode" in the top right.
   3. Click "Load unpacked" and select the `dist` directory.
 
+## 🔗 Links
+
+- **Privacy Policy**: [Read here](https://charancherry007.github.io/TestPilot/privacy.html)
+- **GitHub Repository**: [TestPilot](https://github.com/charancherry007/TestPilot)
+
 ## 📄 License
 
 This project is licensed under the ISC License.
