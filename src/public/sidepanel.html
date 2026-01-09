@@ -29,7 +29,7 @@
                     </svg>
                 </span>
                 <div class="title-group">
-                    <h2>TestPilot AI Chat Panel</h2>
+                    <h2>TestPilot Chat Panel</h2>
                     <div class="framework-switcher" id="framework-switcher">
                         <button class="switcher-trigger" id="switcher-trigger">
                             <span class="current-icon" id="current-framework-icon">
@@ -265,23 +265,13 @@
         </main>
 
         <footer class="input-area">
-            <div id="page-status" style="font-size: 0.7rem; color: #94a3b8; margin-bottom: 8px; text-align: right;">
-                Syncing...</div>
-            <div id="typing-indicator" class="typing-indicator hidden">
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                AI is thinking...
+            <div id="page-status" class="page-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Syncing...</span>
             </div>
-            <div class="input-wrapper">
-                <textarea id="user-input" placeholder="Ask about the page..." rows="1"></textarea>
-                <button id="send-btn" disabled>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                </button>
+            <div class="footer-links">
+                <a href="https://charancherry007.github.io/TestPilot/" target="_blank" class="privacy-link">Privacy
+                    Policy</a>
             </div>
         </footer>
     </div>
