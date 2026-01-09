@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestPilot AI</title>
+    <meta http-equiv="Content-Security-Policy"
+        content="script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: *; connect-src *;">
+    <link rel="stylesheet" href="../styles/sidepanel.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="panel-container">
+        <header class="app-header">
+            <div class="header-left">
+                <span class="ai-burst">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                    </svg>
+                </span>
+                <div class="title-group">
+                    <h2>TestPilot AI Chat Panel</h2>
+                    <div class="framework-switcher" id="framework-switcher">
+                        <button class="switcher-trigger" id="switcher-trigger">
+                            <span class="current-icon" id="current-framework-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M2 10s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2v10s-2-2-5-2-5 2-5 2-2-2-5-2-5 2-5 2V10z" />
+                                    <path d="M12 8v12" />
+                                </svg>
+                            </span>
+                            <span class="current-name" id="current-framework-name">Playwright</span>
+                            <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
+                                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <div class="switcher-menu hidden" id="switcher-menu">
+                            <div class="switcher-option active" data-value="playwright">
+                                <span class="icon">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M2 10s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2v10s-2-2-5-2-5 2-5 2-2-2-5-2-5 2-5 2V10z" />
+                                        <path d="M12 8v12" />
+                                    </svg>
+                                </span>
+                                <div class="option-details">
+                                    <span class="name">Playwright</span>
+                                    <span class="desc">Auto-waiting & tracing</span>
+                                </div>
+                            </div>
+                            <div class="switcher-option" data-value="cypress">
+                                <span class="icon">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m17 10-5-5-5 5h10Z" />
+                                        <path d="m17 14-5-5-5 5h10Z" />
+                                        <path d="m17 18-5-5-5 5h10Z" />
+                                        <path d="M12 18v4" />
+                                    </svg>
+                                </span>
+                                <div class="option-details">
+                                    <span class="name">Cypress</span>
+                                    <span class="desc">Fast & reliable E2E</span>
+                                </div>
+                            </div>
+                            <div class="switcher-option" data-value="selenium">
+                                <span class="icon">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <line x1="2" y1="12" x2="22" y2="12" />
+                                        <path
+                                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                    </svg>
+                                </span>
+                                <div class="option-details">
+                                    <span class="name">Selenium</span>
+                                    <span class="desc">Industry standard XPath</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="actions-dropdown" id="actions-dropdown">
+                    <button id="menu-trigger" title="More Actions" class="icon-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12" />
+                            <line x1="4" x2="20" y1="6" y2="6" />
+                            <line x1="4" x2="20" y1="18" y2="18" />
+                        </svg>
+                    </button>
+                    <div class="menu-content hidden" id="menu-content">
+                        <button id="inspect-btn" class="menu-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="22" y1="12" x2="18" y2="12" />
+                                <line x1="6" y1="12" x2="2" y2="12" />
+                                <line x1="12" y1="6" x2="12" y2="2" />
+                                <line x1="12" y1="22" x2="12" y2="18" />
+                            </svg>
+                            <span>Inspect Element</span>
+                        </button>
+                        <button id="check-links" class="menu-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                            </svg>
+                            <span>Link Audit</span>
+                        </button>
+                        <button id="check-images" class="menu-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <polyline points="21 15 16 10 5 21" />
+                            </svg>
+                            <span>Image Audit</span>
+                        </button>
+                        <button id="sync-dom" class="menu-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                                <path d="M21 3v5h-5" />
+                            </svg>
+                            <span>Sync DOM</span>
+                        </button>
+                        <button id="perf-test" class="menu-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                            <span>Load Test</span>
+                        </button>
+                        <div class="menu-divider"></div>
+                        <button id="clear-chats" class="menu-item danger">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 6h18" />
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                <line x1="10" y1="11" x2="10" y2="17" />
+                                <line x1="14" y1="11" x2="14" y2="17" />
+                            </svg>
+                            <span>Clear Chat</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="load-test-panel" class="test-panel hidden">
+            <div class="panel-header">
+                <h3>⚡ Quick Load Test</h3>
+                <button id="close-test" class="icon-btn">&times;</button>
+            </div>
+            <div class="panel-body">
+                <div class="input-group">
+                    <label>Test Mode</label>
+                    <div class="mode-selector" id="test-mode-selector">
+                        <button class="mode-btn active" data-mode="concurrent">Concurrent</button>
+                        <button class="mode-btn" data-mode="parallel">Parallel</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Target Endpoint</label>
+                    <div class="custom-dropdown" id="endpoint-dropdown">
+                        <button class="dropdown-trigger" id="endpoint-trigger">
+                            <span class="selected-value" id="selected-endpoint">Select an endpoint...</span>
+                            <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
+                                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu hidden" id="endpoint-menu">
+                            <!-- Dynamic options will be injected here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="test-config-row">
+                    <div class="input-group">
+                        <label id="threads-label">Threads</label>
+                        <input type="number" id="thread-count" value="5" min="1" max="50">
+                    </div>
+                    <div class="input-group" id="total-requests-group">
+                        <label>Total Requests</label>
+                        <input type="number" id="total-requests" value="20" min="1" max="500">
+                    </div>
+                    <div class="input-group" id="duration-group">
+                        <label>Duration (min)</label>
+                        <input type="number" id="test-duration" value="1" min="1" max="60">
+                    </div>
+                </div>
+                <button id="start-test" class="primary-btn">Start Test</button>
+                <div id="test-progress" class="test-progress hidden">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="test-status">Initializing...</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="locked-context" class="locked-bar hidden">
+            <div class="locked-info">
+                <span class="lock-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </span>
+                <span id="locked-element-name">button#submit</span>
+            </div>
+            <button id="clear-locked" class="text-btn">Unlock</button>
+        </div>
+
+        <main id="chat-window" class="chat-area">
+            <div class="welcome-card">
+                <div class="privacy-notice">
+                    <h3>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--primary)">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        Privacy & Data Handling
+                    </h3>
+                    <p>To generate XPaths, this extension captures a sanitized snapshot of the page structure.
+                        <strong>No personal data or passwords are ever captured or stored.</strong>
+                    </p>
+                    <div class="consent-group">
+                        <label class="switch">
+                            <input type="checkbox" id="ai-consent" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>Allow Local AI Analysis</span>
+                    </div>
+                </div>
+                <div class="suggestions" style="margin-top: 20px;">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; text-align: left;">Try
+                        one of these to start:</p>
+                    <button class="suggest-btn">"Generate XPath for the login button"</button>
+                    <button class="suggest-btn">"Explain the structure of this form"</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="input-area">
+            <div id="page-status" style="font-size: 0.7rem; color: #94a3b8; margin-bottom: 8px; text-align: right;">
+                Syncing...</div>
+            <div id="typing-indicator" class="typing-indicator hidden">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                AI is thinking...
+            </div>
+            <div class="input-wrapper">
+                <textarea id="user-input" placeholder="Ask about the page..." rows="1"></textarea>
+                <button id="send-btn" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+    <script type="module" src="../scripts/sidepanel/sidepanel.js"></script>
+</body>
+
+</html>

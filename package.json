@@ -1,0 +1,30 @@
+{
+    "name": "xpath-chatbot",
+    "version": "1.1.0",
+    "description": "Premium AI Chatbot for robust XPath and Locator generation.",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "xpath",
+        "automation",
+        "qa",
+        "browser-extension"
+    ],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "@crxjs/vite-plugin": "^2.3.0",
+        "@vitejs/plugin-react": "^5.1.2",
+        "vite": "^5.4.21",
+        "vite-plugin-static-copy": "^3.1.4"
+    },
+    "dependencies": {
+        "chart.js": "^4.5.1",
+        "jspdf": "^4.0.0",
+        "jspdf-autotable": "^5.0.7"
+    }
+}

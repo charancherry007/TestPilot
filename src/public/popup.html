@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestPilot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>TestPilot</h1>
+            <p class="subtitle">Capture DOM Context for Q&A</p>
+        </header>
+
+        <main>
+            <div class="action-card">
+                <button id="capture-btn" class="primary-btn">
+                    <span class="icon">📷</span>
+                    Capture Active Page
+                </button>
+            </div>
+
+            <div id="status-container" class="hidden">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                    <p>Capturing structure...</p>
+                </div>
+            </div>
+
+            <div id="result-container" class="hidden">
+                <div class="stats">
+                    <span id="node-count">0 nodes</span> captured
+                </div>
+                <div class="preview-box">
+                    <pre id="dom-preview"></pre>
+                </div>
+                <button id="copy-btn" class="secondary-btn">Copy JSON</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Optimized for token limits & performance</p>
+        </footer>
+    </div>
+    <script type="module" src="../scripts/popup.js"></script>
+</body>
+
+</html>
