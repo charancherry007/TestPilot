@@ -169,6 +169,9 @@ export function formatLocator(xpath, el, attrType, value, framework) {
     } else if (framework === 'selenium') {
         if (attrType === 'id') return `By.id("${value}")`;
         if (attrType === 'class') return `By.className("${value}")`;
+        if (attrType === 'data-testid') return `By.xpath("//*[@data-testid='" + ${value} + "']")`;
+        if (attrType === 'role') return `By.xpath("//*[@role='" + ${value} + "']")`;
+        if (attrType === 'text') return `By.xpath("//*[contains(text(), '" + ${value} + "')]")`;
         return `By.xpath("${xpath}")`;
     }
     return xpath;

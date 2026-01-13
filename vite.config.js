@@ -10,6 +10,19 @@ export default defineConfig({
                 sidepanel: 'src/public/sidepanel.html',
                 popup: 'src/public/popup.html'
             },
+            output: {
+                manualChunks(id) {
+                    if (id.includes('node_modules')) {
+                        if (id.includes('chart.js')) {
+                            return 'vendor-charts';
+                        }
+                        if (id.includes('jspdf')) {
+                            return 'vendor-pdf';
+                        }
+                        return 'vendor';
+                    }
+                }
+            }
         },
     },
 });

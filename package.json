@@ -1,7 +1,7 @@
 {
-    "name": "xpath-chatbot",
+    "name": "test-pilot",
     "version": "1.1.0",
-    "description": "Premium AI Chatbot for robust XPath and Locator generation.",
+    "description": "Test Pilot is a browser extension that helps you to generate XPath and Locator, perform Load test, Broken link/image test, and more for your web application.",
     "type": "module",
     "scripts": {
         "dev": "vite",

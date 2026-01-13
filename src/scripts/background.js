@@ -57,6 +57,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
             tabId: tabId
         }).catch(() => {
             // Ignore errors when sidepanel/popup is not open
+            console.error("Failed to send message to TestPilot");
         });
     }
 });
