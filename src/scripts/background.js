@@ -48,3 +48,16 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         return true;
     }
 });
+
+// Auto-Sync on Refresh: Notify sidepanel when a tab finishes loading
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+    if (changeInfo.status === 'complete' && tab.url && !tab.url.startsWith('chrome://')) {
+        chrome.runtime.sendMessage({
+            action: "tab_refreshed",
+            tabId: tabId
+        }).catch(() => {
+            // Ignore errors when sidepanel/popup is not open
+            console.error("Failed to send message to TestPilot");
+        });
+    }
+});

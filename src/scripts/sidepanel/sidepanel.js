@@ -11,13 +11,11 @@ Chart.register(...registerables);
 
 document.addEventListener('DOMContentLoaded', () => {
     const chatWindow = document.getElementById('chat-window');
-    const userInput = document.getElementById('user-input');
-    const sendBtn = document.getElementById('send-btn');
     const clearBtn = document.getElementById('clear-chats');
     const syncBtn = document.getElementById('sync-dom');
     const inspectBtn = document.getElementById('inspect-btn');
     const pageStatus = document.getElementById('page-status');
-    const typingIndicator = document.getElementById('typing-indicator');
+    const statusText = pageStatus.querySelector('.status-text');
     const lockedBar = document.getElementById('locked-context');
     const lockedName = document.getElementById('locked-element-name');
     const clearLockedBtn = document.getElementById('clear-locked');
@@ -59,21 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let testMode = 'concurrent';
 
     // --- Interactive Listeners ---
-
-    userInput.addEventListener('input', () => {
-        userInput.style.height = 'auto';
-        userInput.style.height = userInput.scrollHeight + 'px';
-        sendBtn.disabled = userInput.value.trim() === '';
-    });
-
-    userInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleUserInput();
-        }
-    });
-
-    sendBtn.addEventListener('click', () => handleUserInput());
 
     clearBtn.addEventListener('click', () => {
         chatWindow.innerHTML = '';
@@ -188,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         chrome.tabs.sendMessage(tab.id, { action: "extract_images" }, async (response) => {
             if (chrome.runtime.lastError) {
-                addBotMessage("❌ Connection Error: I can't reach the page content. Please refresh the tab and try again.");
+                addBotMessage("❌ Error: I can't reach the page content. Please refresh the tab and Sync DOM.");
                 checkImagesBtn.classList.remove('loading');
                 return;
             }
@@ -586,6 +569,9 @@ document.addEventListener('DOMContentLoaded', () => {
             lockedName.textContent = `${lockedElement.tag}${lockedElement.attributes.id ? '#' + lockedElement.attributes.id : ''}`;
             lockedBar.classList.remove('hidden');
             processAIResponse("generate stable xpath");
+        } else if (request.action === "tab_refreshed") {
+            // Auto-sync DOM when the associated tab is refreshed
+            syncContext();
         }
     });
 
@@ -624,43 +610,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function syncContext() {
-        pageStatus.textContent = "Syncing...";
+        statusText.textContent = "Syncing...";
+        pageStatus.className = 'page-status';
         const tab = await getActiveTab();
         if (!tab) {
-            pageStatus.textContent = "Offline";
+            statusText.textContent = "Offline";
+            pageStatus.classList.add('offline');
             return;
         }
 
         chrome.tabs.sendMessage(tab.id, { action: "capture_dom" }, (response) => {
             if (chrome.runtime.lastError) {
-                pageStatus.textContent = "Error";
+                statusText.textContent = "Error";
+                pageStatus.classList.add('error');
                 addBotMessage("❌ Connection Failed: I can't reach this page. Please refresh the browser tab to reconnect.");
                 return;
             }
 
             if (response?.data) {
                 currentContext = response.data;
-                pageStatus.textContent = "Synced";
+                statusText.textContent = "Synced";
+                pageStatus.classList.add('synced');
                 if (currentContext.nodeLimitReached) {
                     addBotMessage("⚠️ Optimized large page capture active.");
                 }
             } else {
-                pageStatus.textContent = "Error";
+                statusText.textContent = "Error";
+                pageStatus.classList.add('error');
             }
         });
     }
 
     // Initialize
     syncContext();
-
-    function handleUserInput() {
-        const text = userInput.value.trim();
-        if (!text) return;
-        addUserMessage(text);
-        userInput.value = '';
-        userInput.style.height = 'auto';
-        processAIResponse(text);
-    }
 
     function addUserMessage(text) {
         const msgDiv = document.createElement('div');
@@ -680,11 +662,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function processAIResponse(query) {
         if (!hasConsent) {
-            addBotMessage("Please enable AI Analysis to proceed.");
+            addBotMessage("Please enable TestPilot Analysis to proceed.");
             return;
         }
 
-        typingIndicator.classList.remove('hidden');
         await new Promise(r => setTimeout(r, 600));
 
         let bestMatch = lockedElement;
@@ -694,7 +675,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (!bestMatch) {
-            typingIndicator.classList.add('hidden');
             addBotMessage("Couldn't find target. Try selecting it first.");
             return;
         }
@@ -731,7 +711,6 @@ document.addEventListener('DOMContentLoaded', () => {
             responseText += `Strength: ${sanitizedStrength}\n\n`;
         });
 
-        typingIndicator.classList.add('hidden');
         await streamBotMessage(responseText);
     }
 
